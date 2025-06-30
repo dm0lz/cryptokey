@@ -51,7 +51,7 @@ env:
 
     # Match this to any external database server to configure Active Record correctly
     # Use cryptokey-db for a db accessory server on same machine via local kamal docker network.
-    DB_HOST: cryptokey-db
+    DB_HOST: theme_astral-db
 
     # Log everything from Rails
     # RAILS_LOG_LEVEL: debug
@@ -117,19 +117,19 @@ builder:
 #     port: 6379
 #     directories:
 #       - data:/data
-accessories:
-  db:
-    image: pgvector/pgvector:pg17
-    host: cryptokey.email
-    port: "127.0.0.1:5434:5434"
-    env:
-      clear:
-        POSTGRES_USER: "cryptokey"
-        POSTGRES_DB: "cryptokey_production"
-        PGPORT: 5434
-      secret:
-        - POSTGRES_PASSWORD
-    files:
-      - db/production.sql:/docker-entrypoint-initdb.d/setup.sql
-    directories:
-      - data:/var/lib/postgresql/data
+# accessories:
+#   db:
+#     image: pgvector/pgvector:pg17
+#     host: cryptokey.email
+#     port: "127.0.0.1:5434:5434"
+#     env:
+#       clear:
+#         POSTGRES_USER: "cryptokey"
+#         POSTGRES_DB: "cryptokey_production"
+#         PGPORT: 5434
+#       secret:
+#         - POSTGRES_PASSWORD
+#     files:
+#       - db/production.sql:/docker-entrypoint-initdb.d/setup.sql
+#     directories:
+#       - data:/var/lib/postgresql/data
